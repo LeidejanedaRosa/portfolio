@@ -22,13 +22,14 @@ function cardFor(page: import('@playwright/test').Page, title: string) {
         .filter({ has: page.getByRole('heading', { level: 3, name: title }) });
 }
 
-test('lista os sete projetos', async ({ page }) => {
+test('lista os oito projetos', async ({ page }) => {
     const section = page.locator('#projects');
 
     for (const title of [
         'Portfólio (este site)',
         'Faladoria — Backend',
         'Faladoria — Frontend',
+        'Career Tech Agent',
         'FCR — Backend',
         'FCR — Verificador',
         'EMR International',
@@ -39,7 +40,7 @@ test('lista os sete projetos', async ({ page }) => {
         ).toBeVisible();
     }
 
-    await expect(section.getByRole('heading', { level: 3 })).toHaveCount(7);
+    await expect(section.getByRole('heading', { level: 3 })).toHaveCount(8);
 });
 
 test('projeto privado sem demo (Faladoria — Backend) expande o trecho de código real ao clicar', async ({
