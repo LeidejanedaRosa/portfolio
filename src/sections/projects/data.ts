@@ -1,9 +1,11 @@
 import {
+    siClaude,
     siFastify,
     siFlask,
     siJavascript,
     siJest,
     siMongodb,
+    siNodedotjs,
     siPython,
     siReact,
     siReactrouter,
@@ -12,6 +14,7 @@ import {
     siTypescript,
     siVercel,
     siVite,
+    siVitest,
     siWhatsapp,
     type SimpleIcon,
 } from 'simple-icons';
@@ -114,6 +117,42 @@ export const PROJECTS: readonly Project[] = [
         links: {
             code: 'https://github.com/LeidejanedaRosa/faladoria-web',
             demo: 'https://faladoria-web.vercel.app/',
+        },
+    },
+    {
+        id: 'career-tech-agent',
+        title: 'Career Tech Agent',
+        summary:
+            'Ferramenta de recolocação alimentada toda semana pelas aulas de carreira: cada aula vira uma regra no código. Planeja os posts (com storytelling), os comentários, as conexões e as candidaturas, ajusta o currículo por vaga sem inventar nada e revisa a estratégia a cada 4 semanas.',
+        highlight:
+            'CLI em TypeScript com a IA atrás de uma porta (Ports & Adapters): o adapter é escolhido pelo .env, e os testes usam um provider falso, sem API. Mais de 800 testes, CI com gitleaks e cada decisão registrada.',
+        stack: [siTypescript, siNodedotjs, siVitest, siClaude],
+        visibility: 'private',
+        codeSnippet: {
+            filename: 'ai/provider.ts',
+            language: 'TypeScript',
+            code: `// Porta: o domínio depende só desta interface, nunca de um SDK.
+export interface LlmProvider {
+  readonly name: string
+  generateJson(request: JsonRequest): Promise<string>
+}
+
+export const PROVIDERS = ['session', 'anthropic'] as const
+export type ProviderName = (typeof PROVIDERS)[number]
+
+// Record exaustivo: nome novo em PROVIDERS sem a sua linha aqui não compila.
+const FACTORIES: Record<ProviderName, (env: Env) => LlmProvider> = {
+  session: env => createSessionProvider(resolveSessionDir(env.AI_SESSION_DIR)),
+  anthropic: env =>
+    createAnthropicProvider({
+      model: env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL,
+      effort: resolveEffort(env.ANTHROPIC_EFFORT),
+    }),
+}
+
+export function createProvider(env: Env = process.env): LlmProvider {
+  return FACTORIES[resolveProviderName(env.AI_PROVIDER)](env)
+}`,
         },
     },
     {
