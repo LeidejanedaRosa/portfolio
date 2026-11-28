@@ -15,9 +15,12 @@ describe('<Projects />', () => {
         expect(heading).toHaveAttribute('id', 'projects-title');
     });
 
-    it('lista os seis projetos com seus títulos', () => {
+    it('lista os sete projetos externos com seus títulos', () => {
         render(<Projects />);
 
+        expect(
+            screen.getByRole('heading', { name: /career tech agent/i }),
+        ).toBeInTheDocument();
         expect(
             screen.getByRole('heading', { name: /faladoria — backend/i }),
         ).toBeInTheDocument();
@@ -142,6 +145,30 @@ describe('<Projects />', () => {
         );
     });
 
+    it('Career Tech Agent é privado, sem links, e mostra a porta da IA como trecho de código', () => {
+        render(<Projects />);
+
+        const card = screen
+            .getByRole('heading', { name: /career tech agent/i })
+            .closest('li') as HTMLElement;
+
+        expect(within(card).getByText(/privado/i)).toBeInTheDocument();
+        expect(
+            within(card).queryByRole('link', { name: /ver código|ver site/i }),
+        ).not.toBeInTheDocument();
+
+        const disclosure = within(card)
+            .getByText(/ver trecho de código/i)
+            .closest('details') as HTMLDetailsElement;
+        expect(
+            within(disclosure).getByText('ai/provider.ts'),
+        ).toBeInTheDocument();
+        expect(disclosure.textContent).toContain('interface LlmProvider');
+        expect(disclosure.textContent).not.toMatch(
+            /api[_-]?key|secret|password|token\s*[:=]/i,
+        );
+    });
+
     it('projetos privados trazem um trecho de código real, sem segredo, atrás de um <details>', () => {
         render(<Projects />);
 
@@ -225,12 +252,12 @@ describe('<Projects />', () => {
 
         try {
             expect(() => render(<Projects />)).not.toThrow();
-            // mede de verdade, não só "não quebrou": os 7 projetos continuam
+            // mede de verdade, não só "não quebrou": os 8 projetos continuam
             // todos renderizados depois do measure() rodar com valores
             // reais (getAllByRole('listitem') pegaria também as listas de
             // tech stack dentro de cada card, por isso os headings).
             expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(
-                7,
+                8,
             );
         } finally {
             if (originalOffsetHeight) {
@@ -266,7 +293,7 @@ describe('<Projects />', () => {
         try {
             expect(() => render(<Projects />)).not.toThrow();
             expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(
-                7,
+                8,
             );
         } finally {
             window.ResizeObserver = originalWindowRO;
