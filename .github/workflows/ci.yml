@@ -47,32 +47,35 @@ jobs:
                   tar -xzf "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" gitleaks
                   ./gitleaks detect --source . --redact --verbose
 
+            - name: Configurar pnpm
+              uses: pnpm/action-setup@v6 # versão lida do campo packageManager do package.json
+
             - name: Configurar Node
               uses: actions/setup-node@v4
               with:
                   node-version-file: .nvmrc # mesma versão da máquina local (sem "na minha máquina funciona")
-                  cache: npm # cacheia ~/.npm entre execuções
+                  cache: pnpm # cacheia a store do pnpm entre execuções
 
             - name: Instalar dependências
-              run: npm ci # 'ci' = instala EXATAMENTE o package-lock, sem alterá-lo
+              run: pnpm install --frozen-lockfile # instala EXATAMENTE o pnpm-lock.yaml; falha se ele estiver desatualizado
 
             - name: Lint (ESLint)
-              run: npm run lint
+              run: pnpm run lint
 
             - name: Type-check dos testes
-              run: npm run test:types
+              run: pnpm run type-check
 
             - name: Testes (Vitest + axe)
-              run: npm test
+              run: pnpm test
 
             - name: Build de produção
-              run: npm run build # roda 'tsc -b' (type-check da app) + 'vite build'
+              run: pnpm run build # roda 'tsc -b' (type-check da app) + 'vite build'
 
             - name: Instalar browsers do Playwright
-              run: npx playwright install --with-deps chromium firefox webkit
+              run: pnpm exec playwright install --with-deps chromium firefox webkit
 
             - name: Testes e2e (Playwright — chromium, firefox, webkit)
-              run: npm run test:e2e
+              run: pnpm run test:e2e
 
             - name: Lighthouse CI (perf/a11y/seo/best practices)
-              run: npm run test:lighthouse
+              run: pnpm run lighthouse
