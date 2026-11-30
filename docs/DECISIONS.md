@@ -71,18 +71,20 @@ O portfolio também não tinha os limites que o template já usava.
 
 ---
 
-## 2026-10-04 — Lighthouse com 3 execuções, avaliado pela mediana
+## 2026-10-04 — Lighthouse com 3 execuções, avaliado pela melhor nota
 
 **Contexto**: o CI do PR #60 falhou no Lighthouse (performance 0.71 < 0.8). Um bisect em 5 pontos do histórico não achou regressão. Rodando o Lighthouse duas vezes no mesmo bundle (hash idêntico), uma execução deu 0.56 e a outra passou. Aconteceu localmente e num runner limpo do GitHub Actions.
 
-**Decisão**: `numberOfRuns: 3` no `lighthouserc.json`. Com várias execuções, o `@lhci/cli` compara a **mediana** com o mínimo.
+**Decisão**: `numberOfRuns: 3` no `lighthouserc.json`, sem `aggregationMethod`. O padrão do `@lhci/cli` é `optimistic`: com `minScore`, ele compara a **melhor** das 3 notas com o mínimo.
+
+**Errata (2026-11-30)**: o registro original (BACKLOG e o comentário do antigo `lighthouserc.cjs`) dizia que o `@lhci/cli` usava a mediana. O código do `@lhci/utils` 0.16.1 mostra o contrário: `aggregationMethod = 'optimistic'` e, para `minScore`, `Math.max` das notas. Achado pela revisão do CodeRabbit no PR #86. O comportamento do CI não mudou; só a explicação estava errada.
 
 **Alternativas rejeitadas**:
 
 - Uma execução só: o resultado dependia do ruído de CPU da hora, sobretudo o TBT (Total Blocking Time).
 - Baixar o mínimo de performance: esconderia uma regressão real junto com o ruído.
 
-**Raciocínio**: é a prática recomendada pela documentação do Lighthouse CI para estabilidade. Custa cerca de 3× o tempo do passo, troca aceitável por não barrar PR sem motivo. Desde 2026-11-30 o Lighthouse tem job próprio, então esse tempo não atrasa os outros checks.
+**Raciocínio**: o ruído de CPU só piora a nota, nunca a melhora. Então a melhor de 3 é a estimativa mais próxima da nota real, e uma regressão de verdade derruba as 3 execuções, inclusive a melhor. A mediana seria mais rígida e mais sujeita a falha falsa, e o template e a landing também usam o padrão. Custa cerca de 3× o tempo do passo, troca aceitável por não barrar PR sem motivo. Desde 2026-11-30 o Lighthouse tem job próprio, então esse tempo não atrasa os outros checks.
 
 ---
 
@@ -97,4 +99,4 @@ O portfolio também não tinha os limites que o template já usava.
 - `warn`, como no template: a nota poderia cair em silêncio.
 - `error` com 0.9: sem margem para a variação normal entre execuções; a máquina do CI pode ser mais lenta que a local.
 
-**Raciocínio**: o portfolio é vitrine, e perder performance sem ninguém notar é o risco que importa. Os 10 pontos de margem absorvem o ruído que sobra mesmo com a mediana de 3 execuções.
+**Raciocínio**: o portfolio é vitrine, e perder performance sem ninguém notar é o risco que importa. Os 10 pontos de margem absorvem o ruído que sobra mesmo com a melhor de 3 execuções.

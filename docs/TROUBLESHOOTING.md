@@ -48,6 +48,6 @@ Formato de cada entrada: título com o sintoma, **Data**, **Sintoma**, **Causa r
 
 **Causa raiz**: o TBT (Total Blocking Time) é sensível ao ruído de CPU de cada execução. Com uma execução só, a nota dependia da hora. Duas execuções seguidas no mesmo bundle deram 0.56 e uma aprovação.
 
-**Solução**: 3 execuções, avaliadas pela mediana (`numberOfRuns: 3`). Ver [DECISIONS](DECISIONS.md), "Lighthouse com 3 execuções".
+**Solução**: 3 execuções (`numberOfRuns: 3`); o `@lhci/cli` aprova pela melhor das 3 notas. Ver [DECISIONS](DECISIONS.md), "Lighthouse com 3 execuções".
 
-**Regra prática**: antes de procurar regressão de performance, rode o Lighthouse de novo no mesmo commit. Se a nota mudar sem mudança de código, é ruído, não defeito. Nota local baixa com a máquina ocupada também não prova nada: vale a do CI.
+**Regra prática**: nota oscilando entre execuções mostra que há ruído, mas não prova que não há regressão: uma regressão também oscila. Compare com o commit anterior nas mesmas condições, como o bisect de 2026-10-04 fez. Se o commit anterior também cai às vezes e às vezes passa, é ruído. Nota local baixa com a máquina ocupada não prova nada sozinha: vale a do CI.
