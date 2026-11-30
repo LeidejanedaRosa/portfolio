@@ -86,3 +86,7 @@ produção.
 
 - Histórico completo de decisões de produto/design e outras pendências:
   [`docs/BACKLOG.md`](docs/BACKLOG.md).
+- Decisões de tooling/configuração a partir de 2026-11-30:
+  [`docs/DECISIONS.md`](docs/DECISIONS.md). Erros já resolvidos, com causa e
+  solução: [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — consultar
+  antes de depurar.
