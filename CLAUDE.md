@@ -27,8 +27,8 @@ pulado enquanto o segredo `SONAR_TOKEN` não existir.
 - Lighthouse CI (`lighthouserc.json`) — a11y/SEO/best-practices ≥ 90 e performance
   ≥ 80, as 4 categorias falham o build (ver "Pré-renderização" abaixo — performance
   passou a travar depois da auditoria de 2026-10-19)
-- Husky + lint-staged + gitleaks (**binário real**, não pacote npm — precisa
-  instalar à parte, ver README)
+- Husky + lint-staged + gitleaks (**binário real** 8.20+, não pacote npm — precisa
+  instalar à parte, ver README) + commitlint (hook `commit-msg` e título do PR)
 - ESLint + Prettier
 
 ## Arquitetura
