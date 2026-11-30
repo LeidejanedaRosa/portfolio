@@ -119,5 +119,9 @@ auditoria de 2026-10). `src/index.tsx` decide `hydrateRoot` vs `createRoot` sozi
 
 ## Backlog e decisões
 
-Ver [`docs/BACKLOG.md`](docs/BACKLOG.md) para o histórico de decisões de produto/design e
-pendências conhecidas.
+- [`docs/BACKLOG.md`](docs/BACKLOG.md): histórico de decisões de produto/design e pendências
+  conhecidas.
+- [`docs/DECISIONS.md`](docs/DECISIONS.md): decisões de tooling e configuração, com contexto e
+  alternativas rejeitadas (a partir de 2026-11-30).
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md): erros já encontrados, com causa raiz e
+  solução — consultar antes de depurar.
