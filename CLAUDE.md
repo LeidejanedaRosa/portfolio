@@ -9,10 +9,11 @@ isso, sem depender de memória entre conversas.
 ## Tier: 1 (estático/simples)
 
 Portfólio pessoal, sem backend, sem lógica de negócio real. Por isso este projeto
-**não** usa DDD/FDD nem Sonar/Sentry no CI (regras do padrão global reservadas pra
-Tier 2/3) — usa Atomic Design no front, e a auditoria de qualidade completa mesmo
-assim (Lighthouse, Playwright, gitleaks), porque a11y/SEO/segurança valem pra
-qualquer tier.
+**não** usa DDD/FDD nem Sentry (reservados pra Tier 2/3) — usa Atomic Design no
+front, e a auditoria de qualidade completa mesmo assim (Lighthouse, Playwright,
+gitleaks, SonarCloud), porque a11y/SEO/segurança valem pra qualquer tier. O
+SonarCloud entra por ser repositório público, onde ele é grátis: o passo do CI é
+pulado enquanto o segredo `SONAR_TOKEN` não existir.
 
 ## Stack confirmada
 
@@ -23,7 +24,7 @@ qualquer tier.
 - Framer Motion — motion ~200ms, sempre respeitando `prefers-reduced-motion`
 - Vitest + Testing Library + vitest-axe (unitário/componente + a11y)
 - Playwright — chromium, firefox, webkit (`e2e/`)
-- Lighthouse CI (`lighthouserc.cjs`) — a11y/SEO/best-practices ≥ 90 e performance
+- Lighthouse CI (`lighthouserc.json`) — a11y/SEO/best-practices ≥ 90 e performance
   ≥ 80, as 4 categorias falham o build (ver "Pré-renderização" abaixo — performance
   passou a travar depois da auditoria de 2026-10-19)
 - Husky + lint-staged + gitleaks (**binário real**, não pacote npm — precisa

@@ -90,9 +90,16 @@ auditoria de 2026-10). `src/index.tsx` decide `hydrateRoot` vs `createRoot` sozi
 - Pre-push (Husky): checagem de tipos + suite completa de testes.
 - Todo PR usa o template em [`.github/pull_request_template.md`](.github/pull_request_template.md)
   automaticamente — preencher, ou marcar `N/A` na seção que não se aplicar.
-- CI (GitHub Actions, `.github/workflows/ci.yml`): scan de segredos (`gitleaks`), lint,
-  type-check, testes, build, e2e (Playwright, 3 browsers) e Lighthouse CI em todo push/PR pra
-  `main`. Thresholds do Lighthouse (`lighthouserc.cjs`): a11y/SEO/best-practices ≥ 90 e
+- CI (GitHub Actions, `.github/workflows/ci.yml`), em todo PR e push na `main`, com 4 jobs em
+  paralelo, os mesmos do `react-vite-template`:
+  - **Lint, tipos, testes e build**: formatação, lint, type-check, testes com cobertura,
+    SonarCloud (pulado sem o segredo `SONAR_TOKEN`) e build;
+  - **Dependências e segredos**: `gitleaks` no histórico inteiro e `pnpm audit` (falha em
+    vulnerabilidade alta);
+  - **E2E (chromium, firefox, webkit)**: Playwright; o relatório HTML fica como artefato do job;
+  - **Lighthouse (perf, a11y, boas práticas, SEO)**: o relatório fica como artefato do job.
+
+  Thresholds do Lighthouse (`lighthouserc.json`): a11y/SEO/best-practices ≥ 90 e
   performance ≥ 80 — as 4 categorias travam o build (`error`). Performance passou a travar
   depois da pré-renderização + lazy-loading das imagens de fundo abaixo da dobra (achado da
   auditoria de 2026-10: nota real foi de ~60 pra ~85).
