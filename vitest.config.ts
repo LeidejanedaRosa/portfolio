@@ -18,6 +18,11 @@ export default mergeConfig(
             setupFiles: ['./src/test/setup.ts'],
             css: true, // processa CSS Modules nos testes (não quebra em import de styles)
             restoreMocks: true, // cada teste começa com spies/mocks originais restaurados
+            // Limite para declarar um teste travado, não medida de desempenho (essa é do
+            // Lighthouse). Teste acima de 1 s aparece destacado no relatório, sem falhar. Mesmos
+            // valores do react-vite-template.
+            testTimeout: 10_000,
+            slowTestThreshold: 1000,
             coverage: {
                 provider: 'v8',
                 reporter: ['text', 'html', 'lcov'],
