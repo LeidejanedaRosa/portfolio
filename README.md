@@ -40,8 +40,9 @@ Cada componente/seção tem seu teste colocado ao lado (`index.test.tsx`).
 
 - Node (versão em `.nvmrc`)
 - pnpm (`corepack enable`: a versão vem do campo `packageManager` do `package.json`)
-- [`gitleaks`](https://github.com/gitleaks/gitleaks#installing) instalado e no `PATH` — o
-  pre-commit do Husky bloqueia o commit se não encontrar o binário.
+- [`gitleaks`](https://github.com/gitleaks/gitleaks#installing) 8.20 ou mais novo, instalado e no
+  `PATH` — o pre-commit do Husky bloqueia o commit se não encontrar o binário (até a 8.19, o
+  `--staged` é ignorado e um segredo recém-adicionado passaria).
 - Browsers do Playwright: `pnpm exec playwright install chromium firefox webkit` (primeira vez, ou
   de novo se a versão do `@playwright/test` em `package.json` mudar).
 
@@ -85,9 +86,14 @@ auditoria de 2026-10). `src/index.tsx` decide `hydrateRoot` vs `createRoot` sozi
 
 ## Qualidade
 
-- Pre-commit (Husky): scan de segredos (`gitleaks protect --staged`) + lint + testes afetados
-  via `lint-staged`.
-- Pre-push (Husky): checagem de tipos + suite completa de testes.
+- Pre-commit (Husky): scan de segredos (`gitleaks git --staged`), lint + testes afetados via
+  `lint-staged` e checagem de tipos.
+- Commit-msg (Husky): `commitlint` barra mensagem fora do padrão Conventional Commits
+  (`tipo(escopo): assunto`, até 72 caracteres).
+- Pre-push (Husky): suíte de testes unitários, pulada quando o push só apaga branches. O e2e e o
+  Lighthouse ficam no CI, para o push não demorar.
+- Título do PR: o workflow `pr-title.yml` (check **Título do PR (Conventional Commits)**) valida o
+  título com o commitlint, já com o ` (#N)`, porque ele vira a mensagem do merge commit na `main`.
 - Todo PR usa o template em [`.github/pull_request_template.md`](.github/pull_request_template.md)
   automaticamente — preencher, ou marcar `N/A` na seção que não se aplicar.
 - CI (GitHub Actions, `.github/workflows/ci.yml`), em todo PR e push na `main`, com 4 jobs em
