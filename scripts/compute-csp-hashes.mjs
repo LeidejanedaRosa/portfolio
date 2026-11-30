@@ -7,7 +7,7 @@
 // de hashes (não usa `unsafe-inline`) — editou um dos dois scripts inline de
 // index.html (Consent Mode default ou anti-flash do tema)? Rode:
 //
-//   npm run build && npm run csp:hashes
+//   pnpm run build && pnpm run csp:hashes
 //
 // E cole os hashes impressos em `script-src` no vercel.json. Sem isso, o CSP
 // bloqueia o script em silêncio (sem erro visível pra quem usa o site, só um
@@ -35,7 +35,7 @@ while ((match = scriptPattern.exec(htmlWithoutComments))) {
 
 if (count === 0) {
     console.error(
-        'Nenhum <script> inline encontrado em dist/index.html — rodou `npm run build` antes?',
+        'Nenhum <script> inline encontrado em dist/index.html — rodou `pnpm run build` antes?',
     );
     process.exit(1);
 }

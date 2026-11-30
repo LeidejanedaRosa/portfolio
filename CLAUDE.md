@@ -17,6 +17,7 @@ qualquer tier.
 ## Stack confirmada
 
 - React 19 + TypeScript + Vite 6
+- pnpm (versão fixada em `packageManager` no `package.json`)
 - Tailwind CSS 4 (config CSS-first via `@theme` em `src/index.css`, plugin
   oficial `@tailwindcss/vite` — ver Design abaixo)
 - Framer Motion — motion ~200ms, sempre respeitando `prefers-reduced-motion`
@@ -68,7 +69,7 @@ funcionando, mas redireciona (307) pro domínio próprio.
 
 ## Pré-renderização (build-time, não SSR por requisição)
 
-`npm run build` roda `vite build --ssr src/entry-server.tsx` além do build normal
+`pnpm run build` roda `vite build --ssr src/entry-server.tsx` além do build normal
 e injeta o HTML já renderizado (`react-dom/server`) em `dist/index.html` via
 `scripts/prerender.mjs` — `src/index.tsx` hidrata (`hydrateRoot`) em vez de montar
 do zero. Resolve tela em branco sem JS + boa parte do LCP (achado de

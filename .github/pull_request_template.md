@@ -46,7 +46,7 @@
 
 ## 🧪 Testes Realizados
 
-- [ ] Testes automatizados (`npm run test`)
+- [ ] Testes automatizados (`pnpm run test`)
 - [ ] E2E Playwright (chromium / firefox / webkit) — cobre comportamento cross-browser,
       incluindo o motor do Safari, sem precisar de Mac
 - [ ] Testado manualmente em: Chrome | Firefox
