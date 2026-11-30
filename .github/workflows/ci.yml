@@ -62,6 +62,9 @@ jobs:
             - name: Lint (ESLint)
               run: pnpm run lint
 
+            - name: Formatação (Prettier)
+              run: pnpm run format:check
+
             - name: Type-check dos testes
               run: pnpm run type-check
 
