@@ -39,42 +39,44 @@ Cada componente/seção tem seu teste colocado ao lado (`index.test.tsx`).
 ## Requisitos locais
 
 - Node (versão em `.nvmrc`)
+- pnpm (`corepack enable`: a versão vem do campo `packageManager` do `package.json`)
 - [`gitleaks`](https://github.com/gitleaks/gitleaks#installing) instalado e no `PATH` — o
   pre-commit do Husky bloqueia o commit se não encontrar o binário.
-- Browsers do Playwright: `npx playwright install chromium firefox webkit` (primeira vez, ou
+- Browsers do Playwright: `pnpm exec playwright install chromium firefox webkit` (primeira vez, ou
   de novo se a versão do `@playwright/test` em `package.json` mudar).
 
 ## Como rodar
 
 ```bash
 cp .env.example .env   # hoje não tem nenhuma variável de verdade — ver comentário no arquivo
-npm install
-npm run dev       # http://localhost:5173
+pnpm install
+pnpm run dev       # http://localhost:5173
 ```
 
 ## Como testar
 
 ```bash
-npm test              # testes unitários/componente (vitest)
-npm run test:watch    # modo watch
-npm run test:coverage # com cobertura
-npm run test:types    # checagem de tipos dos testes
-npm run test:e2e      # e2e (Playwright: chromium, firefox, webkit) — builda e serve sozinho,
+pnpm test              # testes unitários/componente (vitest)
+pnpm run test:watch    # modo watch
+pnpm run test:coverage # com cobertura
+pnpm run type-check    # checagem de tipos do app e dos testes
+pnpm run test:e2e      # e2e (Playwright: chromium, firefox, webkit) — builda e serve sozinho,
                        # requer os browsers instalados (ver Requisitos locais)
-npm run test:lighthouse # Lighthouse CI contra o build (requer `npm run build` antes)
-npm run lint           # ESLint
-npm run format          # Prettier --write
+pnpm run lighthouse    # Lighthouse CI contra o build (requer `pnpm run build` antes)
+pnpm run lint          # ESLint
+pnpm run format        # Prettier --write
+pnpm run format:check  # Prettier --check (o que o CI vai rodar)
 ```
 
 ## Build
 
 ```bash
-npm run build   # tsc -b && vite build (cliente) && vite build --ssr (entry-server.tsx) &&
+pnpm run build   # tsc -b && vite build (cliente) && vite build --ssr (entry-server.tsx) &&
                  # scripts/prerender.mjs injeta o HTML já renderizado em dist/index.html
-npm run preview # serve o build de /dist localmente
+pnpm run preview # serve o build de /dist localmente
 ```
 
-`npm run build` pré-renderiza a página em build-time (`react-dom/server`, ver
+`pnpm run build` pré-renderiza a página em build-time (`react-dom/server`, ver
 `src/entry-server.tsx` e `scripts/prerender.mjs`): o `<div id="root">` de `dist/index.html`
 já chega com o HTML real, e o cliente hidrata (`hydrateRoot`) em vez de montar do zero — sem
 isso, a página fica em branco sem JavaScript e o LCP espera o React montar tudo (achado da
@@ -99,7 +101,7 @@ auditoria de 2026-10). `src/index.tsx` decide `hydrateRoot` vs `createRoot` sozi
   design system, pendências) estão versionadas em [`CLAUDE.md`](CLAUDE.md), na raiz.
 - `vercel.json` declara Content-Security-Policy e outros headers de segurança (defesa em
   profundidade pro GTM pós-consentimento). `script-src` trava num allowlist de hashes sha256 dos
-  2 `<script>` inline de `index.html` — editou um deles? Rode `npm run build && npm run csp:hashes`
+  2 `<script>` inline de `index.html` — editou um deles? Rode `pnpm run build && pnpm run csp:hashes`
   e atualize os hashes em `vercel.json`, senão o CSP bloqueia o script em silêncio.
 
 ## Backlog e decisões

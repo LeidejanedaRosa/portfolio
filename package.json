@@ -7,15 +7,16 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && rm -rf dist-ssr",
     "lint": "eslint .",
+    "type-check": "tsc -p tsconfig.test.json --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:types": "tsc -p tsconfig.test.json --noEmit",
     "test:e2e": "playwright test",
-    "test:lighthouse": "lhci autorun",
+    "lighthouse": "lhci autorun",
     "csp:hashes": "node scripts/compute-csp-hashes.mjs",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -67,5 +68,10 @@
     "vite": "^6.4.5",
     "vitest": "^5.0.3",
     "vitest-axe": "^0.1.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=9.0.0"
   }
 }

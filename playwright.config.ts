@@ -26,8 +26,8 @@ export default defineConfig({
     // repetir ~15s à toa; local não tem essa garantia, então builda sempre.
     webServer: {
         command: process.env.CI
-            ? `npm run preview -- --port ${PORT}`
-            : `npm run build && npm run preview -- --port ${PORT}`,
+            ? `pnpm run preview --port ${PORT}`
+            : `pnpm run build && pnpm run preview --port ${PORT}`,
         url: `http://localhost:${PORT}`,
         reuseExistingServer: !process.env.CI,
         timeout: 60_000,
