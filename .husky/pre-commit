@@ -7,4 +7,4 @@ fi
 
 "$GITLEAKS_BIN" protect --staged --redact --verbose || exit 1
 
-npx lint-staged
+pnpm exec lint-staged

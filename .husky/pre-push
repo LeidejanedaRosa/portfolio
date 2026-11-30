@@ -1,1 +1,1 @@
-npm run test:types && npm test
+pnpm run type-check && pnpm test
