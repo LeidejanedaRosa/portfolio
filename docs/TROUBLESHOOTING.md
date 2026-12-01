@@ -6,6 +6,29 @@ Formato de cada entrada: título com o sintoma, **Data**, **Sintoma**, **Causa r
 
 ---
 
+## `pnpm audit` reprova `cross-spawn` crítico sem mudança de dependência
+
+**Data**: 2026-12-01
+
+**Sintoma**: o job "Dependências e segredos" reprova em `pnpm audit --audit-level high` com
+`cross-spawn >=7.0.0 <7.1.0`, severidade crítica (GHSA-ghv9-86vm-4v8m), num lockfile que passava
+no dia anterior.
+
+**Causa raiz**: o alerta foi publicado em 2026-12-01. O `pnpm audit` consulta a base de alertas
+do dia, então o mesmo lockfile passa a reprovar, inclusive na `main`. O `cross-spawn` 7.0.6 só
+entra pelo `eslint` (desenvolvimento), mas o passo barra pela severidade.
+
+**Solução**: entrada do `cross-spawn` no `pnpm-lock.yaml` trocada à mão para a 7.1.2, com o
+`integrity` conferido em `npm view cross-spawn@7.1.2 dist.integrity` (as dependências são as
+mesmas da 7.0.6). O `pnpm update cross-spawn --depth Infinity` foi descartado: reescrevia 14
+faixas de versão no `package.json`. Validado com `pnpm install --frozen-lockfile`,
+`pnpm why cross-spawn`, `pnpm audit` zerado e lint. Mesma correção do `react-vite-template` (#38).
+
+**Regra prática**: CI vermelho no audit sem mudança de dependência é alerta novo, não defeito do
+PR. Corrigir numa branch própria, com o diff do tamanho da correção.
+
+---
+
 ## Teste do commitlint falha por tempo só às vezes, sem mudança de código
 
 **Data**: 2026-11-30
