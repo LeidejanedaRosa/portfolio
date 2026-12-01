@@ -25,7 +25,7 @@ faixas de versão no `package.json`. Validado com `pnpm install --frozen-lockfil
 `pnpm why cross-spawn`, `pnpm audit` zerado e lint. Mesma correção do `react-vite-template` (#38).
 
 **Regra prática**: antes de culpar o PR, rodar o mesmo `pnpm audit` na `main`. Se ela também
-reprova, é alerta novo: corrigir numa branch própria, com o diff do tamanho da correção. Se só o
+reprova com o mesmo advisory (GHSA), é alerta novo: corrigir numa branch própria, com o diff do tamanho da correção. Se só o
 PR reprova, a causa está nele (dependência ou nível do audit).
 
 ---
