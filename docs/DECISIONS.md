@@ -26,7 +26,8 @@ arriscado de uma vez.
   caracteres, e o texto vem do Dependabot. Job pulado conta como verde no check obrigatório
   (decisão do template de 2026-12-10, achada pelo CodeRabbit no PR #89 do portfolio);
 - o `ignore` do `lint-staged` vale também para os PRs de segurança: uma falha corrigida só na 17.6
-  ou depois chega pelo alerta do Dependabot e pelo `pnpm audit` do CI, sem PR automático.
+  ou depois não ganha PR automático. O alerta do Dependabot aparece em qualquer gravidade; o
+  `pnpm audit --audit-level high` do CI barra o merge só quando ela é alta ou crítica.
 
 **Alternativas rejeitadas**:
 
