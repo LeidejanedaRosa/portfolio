@@ -20,7 +20,13 @@ arriscado de uma vez.
 - cada major num PR próprio, porque major pede leitura do changelog;
 - labels `chore` e `ci`, mensagem no formato do commitlint;
 - `lint-staged` abaixo da 17.6: a 17.6 põe no commit qualquer arquivo rastreado que mude durante
-  o hook, não só os da config (decisão do template de 2026-12-04).
+  o hook, não só os da config (decisão do template de 2026-12-04);
+- o `pr-title.yml` não roda nos PRs do Dependabot: o título do PR agrupado ("chore(deps-dev): bump
+  the minor-and-patch group across 1 directory with N updates (#N)") passa sozinho dos 72
+  caracteres, e o texto vem do Dependabot. Job pulado conta como verde no check obrigatório
+  (decisão do template de 2026-12-10, achada pelo CodeRabbit no PR #89 do portfolio);
+- o `ignore` do `lint-staged` vale também para os PRs de segurança: uma falha corrigida só na 17.6
+  ou depois chega pelo alerta do Dependabot e pelo `pnpm audit` do CI, sem PR automático.
 
 **Alternativas rejeitadas**:
 
